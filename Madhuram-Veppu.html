@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d3828">
+<title>Madhuram Veppu — Amal & Filgy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+Malayalam:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --leaf:#1d3828; --glow:#e3b35e; --hero-ink:#f1e6c8;
+  --paper:#ece8d0; --ink:#33210f; --muted:#6c5a40; --brass:#8a5d14; --brass-l:#d29d45; --line:#cbbf94; --accent:#7a2b26;
+  --f-lat:'Cormorant Garamond',Georgia,serif;
+  --f-ml:'Noto Serif Malayalam','Noto Sans Malayalam','Malayalam Sangam MN',serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#14241b;--ink:#efe6c9;--muted:#b4aa88;--brass:#dcb15f;--line:#34463a;--accent:#e08a7e}}
+:root[data-theme="dark"]{--paper:#14241b;--ink:#efe6c9;--muted:#b4aa88;--brass:#dcb15f;--line:#34463a;--accent:#e08a7e}
+*,*::before,*::after{box-sizing:inherit}
+html{background:var(--paper);scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background-color:var(--paper);color:var(--ink);font:20px/1.55 var(--f-lat);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:15;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+[lang=ml]{font-family:var(--f-ml);line-height:1.5}
+
+/* divider: woven kasavu zari border with a small cross */
+.kas{position:relative;height:28px;background:
+  linear-gradient(var(--brass-l),var(--brass-l)) 0 calc(50% - 4px)/100% 1px no-repeat,
+  repeating-linear-gradient(45deg,rgba(210,157,69,.28) 0 2px,transparent 2px 5px) 0 50%/100% 6px no-repeat,
+  linear-gradient(var(--brass-l),var(--brass-l)) 0 50%/100% 2px no-repeat,
+  linear-gradient(var(--brass-l),var(--brass-l)) 0 calc(50% + 4px)/100% 1px no-repeat}
+.kas::after{content:"";position:absolute;left:50%;top:50%;width:40px;height:28px;transform:translate(-50%,-50%);
+  background:linear-gradient(var(--brass-l),var(--brass-l)) 50% 50%/2px 22px no-repeat,linear-gradient(var(--brass-l),var(--brass-l)) 50% 9px/12px 2px no-repeat,var(--paper)}
+
+/* hero: open courtyard stage, driven by scroll progress (--p, 0 to 1) */
+.hero{position:relative;height:250svh;color:var(--hero-ink);text-align:center;background:var(--leaf);--p:0}
+.hero.rm{height:100svh}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.ly{position:absolute;will-change:transform;display:block}
+.sky{inset:0;background:linear-gradient(#0c1d15 0%,#1d3828 38%,#4d5a35 66%,#b98d4c 86%)}
+.stars{left:0;right:0;top:0;height:50%;background:radial-gradient(1.2px 1.2px at 12% 18%,#fff9 50%,transparent),radial-gradient(1px 1px at 28% 8%,#fff8 50%,transparent),radial-gradient(1.4px 1.4px at 44% 26%,#fffa 50%,transparent),radial-gradient(1px 1px at 63% 12%,#fff8 50%,transparent),radial-gradient(1.3px 1.3px at 78% 22%,#fff9 50%,transparent),radial-gradient(1px 1px at 90% 9%,#fff8 50%,transparent)}
+.sc{inset:0;width:100%;height:100%;transform-origin:50% 78%;transform:translate3d(0,calc(var(--p)*var(--ty)),0) scale(calc(1 + var(--p)*var(--sc)))}
+.night{inset:0;background:#030a06;opacity:calc(.5 - var(--p)*.5);pointer-events:none}
+.warm{inset:0;background:radial-gradient(ellipse 80% 40% at 50% 76%,rgba(255,200,110,.4),transparent 70%);opacity:calc(var(--p)*1.3);pointer-events:none}
+.fw{transform:scale(clamp(0,calc(var(--p)*10 - 1 - var(--j)*.08),1));transform-box:fill-box;transform-origin:50% 50%}
+.bu{opacity:clamp(.12,calc(var(--p)*20 - var(--i)*.5),1)}
+.w{opacity:0;animation:lit 1.4s var(--d,1s) ease-out forwards}
+@keyframes lit{to{opacity:1}}
+.copy{position:absolute;left:0;right:0;top:0;padding:calc(8svh + 8px) 22px 0;opacity:calc(1 - var(--p)*3.2);transform:translateY(calc(var(--p)*-70px))}
+.cap{position:absolute;left:0;right:0;top:calc(9svh + 8px);padding:0 28px;opacity:calc((var(--p) - .7)*5)}
+.cap .ct{font:600 2rem/1.2 var(--f-lat);color:var(--glow);margin:0 0 8px}
+.cap p:last-child{margin:0;font-size:1.15rem}
+.cue{position:absolute;left:0;right:0;bottom:3svh;margin:0;font-size:.95rem;letter-spacing:.08em;opacity:calc(1 - var(--p)*10)}
+.cue a{display:inline-block;margin-left:14px;color:var(--glow);text-decoration:none;border-bottom:1px dotted rgba(227,179,94,.5);font-size:.88rem}
+.cue a:hover{border-bottom-color:var(--glow)}
+.hero .ff{top:38%;height:42%;opacity:calc(var(--p)*.9)}
+.flame{transform-box:fill-box;transform-origin:50% 85%;animation:flk 2.1s ease-in-out infinite alternate}
+@keyframes flk{0%{transform:scaleY(1) skewX(-2deg);opacity:.92}50%{transform:scaleY(1.08) skewX(2deg);opacity:1}100%{transform:scaleY(.95) skewX(-1deg);opacity:.88}}
+.rm .copy{opacity:1;transform:none}.rm .cap,.rm .cue{opacity:0}
+.copy .blessing{font-size:1.05rem;color:var(--glow);margin:0 0 2px}
+.copy h1{margin:0;font:600 clamp(3rem,15vw,5.4rem)/1.3 var(--f-ml);color:var(--glow)}
+.copy .en{font-style:italic;font-size:1.5rem;margin:-4px 0 14px}
+.copy .names{font-size:2.1rem;font-weight:600;line-height:1.1;margin:0}
+.copy .when{margin:12px 0 2px;font-size:1.15rem}
+.copy .dl{margin:0;font-size:1rem;opacity:.85}
+.fade{opacity:0;animation:up 1.6s var(--d,1.4s) ease-out forwards}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade,.w,.flame{animation:none;opacity:1;transform:none}}
+
+/* content */
+.wrap{width:min(560px,100% - 40px);margin:0 auto}
+section{padding:46px 0 10px}
+h2{margin:0 0 6px;font-size:2.1rem;font-weight:600;line-height:1.15;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+[data-theme="dark"] h2,[data-theme="dark"] .verse blockquote,[data-theme="dark"] footer .amen{text-shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h2,:root:not([data-theme="dark"]) .verse blockquote{text-shadow:none}}
+h2 small{display:block;font-size:1rem;font-weight:400;color:var(--brass);margin-top:2px}
+p{margin:0 0 14px}
+.muted{color:var(--muted)}
+.lead{font-size:1.28rem;line-height:1.5}
+
+.pr{display:grid;grid-template-columns:5rem 1fr;column-gap:14px;padding:15px 0 13px;border-top:1px dotted var(--line)}
+.pr:last-of-type{border-bottom:1px dotted var(--line)}
+.pr time{font-weight:600;color:var(--brass);padding-top:3px;white-space:nowrap}
+.pr h3{margin:0 0 2px;font-size:1.32rem;font-weight:600;line-height:1.25}
+.pr p{margin:0;color:var(--muted);font-size:1.04rem;line-height:1.5}
+.pr-liturgy{border-left:2px solid var(--line);margin-left:-14px;padding-left:12px}
+.pr-liturgy .pr:first-child{border-top:1px dotted var(--line)}
+.pr-liturgy .pr:last-child{border-bottom:0}
+.pr.key{border-left:3px solid var(--accent);margin-left:-14px;padding-left:11px;background:rgba(210,157,69,.05)}
+.pr.key h3{color:var(--accent)}
+.pr-close{display:grid;grid-template-columns:1fr;border-bottom:1px dotted var(--line)}
+@media (min-width:540px){.pr-close{grid-template-columns:1fr 1fr;column-gap:22px}.pr-close .pr:last-child{grid-column:1/-1;border-bottom:0}}
+.note{font-size:.95rem;font-style:italic;color:var(--muted);margin-top:12px}
+
+/* Pinterest-style pinned note */
+.pin-note{position:relative;margin:28px auto 6px;padding:18px 22px;max-width:440px;background:rgba(210,157,69,.08);border:1px solid var(--line);transform:rotate(-.6deg);box-shadow:0 8px 22px rgba(40,25,5,.07)}
+.pin-note::before{content:"";position:absolute;top:-7px;left:50%;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f2cf84,var(--brass));transform:translateX(-50%);box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.pin-note .pn-lbl{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);font-weight:600;margin:0 0 4px}
+.pin-note p{margin:0;font-size:1.02rem;color:var(--ink);line-height:1.5}
+
+/* character parallax gif-loop stage */
+.mv-stage-wrap{margin:18px 0 8px}
+.mv-stage{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:linear-gradient(180deg,#13261b 0%,#1d3828 65%,#2b3d28 100%);color:var(--hero-ink);padding:14px;box-shadow:0 16px 36px rgba(20,16,8,.22);transition:box-shadow .5s ease}
+.mv-stage.lit{box-shadow:0 16px 40px rgba(227,179,94,.28)}
+.mv-stage::before{content:"";position:absolute;inset:6px;border:1px solid rgba(227,179,94,.28);border-radius:3px;pointer-events:none;z-index:4}
+.mv-stage svg{display:block;width:100%;height:auto}
+.mv-hud{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:8px 6px 12px;font-size:.86rem;color:rgba(241,230,200,.82);border-top:1px dotted rgba(227,179,94,.25)}
+.mv-hud strong{color:var(--glow);font-weight:600}
+.mv-arm{transform-box:fill-box;transform-origin:15% 65%;animation:offer 6s ease-in-out infinite}
+.mv-amal{transform-box:fill-box;transform-origin:50% 80%;animation:amalLean 6s ease-in-out infinite}
+.mv-crowd{transform-box:fill-box;transform-origin:50% 90%;animation:crowdCheer 6s ease-in-out infinite}
+.mv-bless{transform-box:fill-box;transform-origin:50% 50%;animation:blessCross 6s ease-in-out infinite}
+.mv-b1{animation:bub1 6s ease-in-out infinite}
+.mv-b2{animation:bub2 6s ease-in-out infinite}
+@keyframes offer{0%,42%{transform:rotate(0deg) translate(0,0)}52%,68%{transform:rotate(-8deg) translate(12px,-3px)}85%,100%{transform:rotate(0deg) translate(0,0)}}
+@keyframes amalLean{0%,45%{transform:rotate(0deg)}54%,70%{transform:rotate(-3deg) translateX(-3px)}85%,100%{transform:rotate(0deg)}}
+@keyframes crowdCheer{0%,18%{transform:translateY(0)}26%,44%{transform:translateY(-4px)}54%,100%{transform:translateY(0)}}
+@keyframes blessCross{0%,66%{opacity:0;transform:scale(.6)}74%,86%{opacity:1;transform:scale(1.05)}94%,100%{opacity:0;transform:scale(.8)}}
+@keyframes bub1{0%,100%{opacity:1;transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes bub2{0%,100%{opacity:1;transform:translateY(0)}50%{transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.mv-arm,.mv-amal,.mv-crowd,.mv-bless,.mv-b1,.mv-b2{animation:none}.mv-b1,.mv-b2,.mv-bless{opacity:1}}
+
+.intro .lead::first-letter{float:left;font-size:3.9em;line-height:.78;padding:7px 9px 0 0;font-weight:600;color:var(--accent)}
+.plate{display:block;width:min(270px,74vw);height:auto;margin:6px auto 24px;filter:drop-shadow(0 14px 14px rgba(40,25,5,.3))}
+.verse,.where{position:relative;overflow:hidden}
+.ghost{left:0;right:0;top:0;text-align:center;font-size:min(36vw,9.5rem);font-weight:600;line-height:1.25;color:var(--brass);opacity:.12;pointer-events:none}
+.verse blockquote{position:relative;margin:0;padding:34px 4px 30px;text-align:center;font-size:1.8rem;line-height:1.35;font-style:italic;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.verse cite{display:block;margin-top:14px;font-size:1rem;font-style:normal;color:var(--brass);font-weight:600}
+.house{display:block;width:100%;height:auto;margin:0 0 16px}
+footer .amen{margin:26px 0 0;font:600 2.4rem/1.3 var(--f-ml);color:var(--brass);text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.band{border-radius:50% 50% 0 0/90px 90px 0 0;padding-top:130px}
+.ff{left:0;right:0;top:44%;height:46%;background:radial-gradient(3px 3px at 14% 62%,#ffe9a0,transparent),radial-gradient(2px 2px at 30% 30%,#ffe9a0,transparent),radial-gradient(3px 3px at 52% 70%,#ffe9a0,transparent),radial-gradient(2px 2px at 71% 38%,#ffe9a0,transparent),radial-gradient(3px 3px at 86% 66%,#ffe9a0,transparent),radial-gradient(2px 2px at 62% 18%,#ffe9a0,transparent);animation:tw 3.4s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.2}to{opacity:1}}
+.glow{left:0;right:0;bottom:9%;height:46%;background:radial-gradient(ellipse at 50% 100%,rgba(255,217,138,.5),transparent 62%)}
+@media (prefers-reduced-motion:reduce){.ff{animation:none}}
+a.link,.link-btn{color:var(--brass);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;font-weight:600;background:none;border:0;padding:0;font:inherit;cursor:pointer}
+a.link:focus-visible,.link-btn:focus-visible,.theme-btn:focus-visible,.ask-btn:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline}
+
+/* theme toggle */
+.theme-btn{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:20;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 .8rem/1 var(--f-lat);letter-spacing:.04em;cursor:pointer;opacity:.88;transition:opacity .2s,border-color .2s}
+.theme-btn:hover{opacity:1;border-color:var(--brass)}
+.theme-btn svg{width:13px;height:13px;color:var(--brass);flex:none}
+
+/* call-and-response */
+.pr.key{transition:background-color .6s ease,box-shadow .6s ease}
+.pr.key.lit{background:radial-gradient(ellipse at 20% 50%,rgba(227,179,94,.16),transparent 75%)}
+.ask{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.ask-btn{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border:1px solid var(--brass);border-radius:999px;background:transparent;color:var(--accent);font:600 .92rem/1.2 var(--f-lat);cursor:pointer;transition:background-color .25s,color .25s}
+.ask-btn:hover{background:rgba(210,157,69,.12)}
+.ask-btn [lang=ml]{font-weight:600}
+.ask-reply{font-size:.98rem;color:var(--ink);font-style:italic;min-height:1.4em}
+.ask-reply [lang=ml]{font-style:normal;color:var(--accent);font-weight:600;margin-right:6px}
+address{font-style:normal;font-size:1.3rem;line-height:1.4;margin:0 0 10px}
+
+.band{position:relative;overflow:hidden;margin-top:46px;padding:96px 22px 220px;text-align:center;color:var(--hero-ink);background:linear-gradient(#10231a,#1d3828)}
+.band .bt{position:relative}
+.band .cr{width:22px;height:auto;color:var(--glow);margin-bottom:8px}
+.band h2{font-size:1.8rem;color:var(--glow)}
+.band .bch{left:0;right:0;margin:0 auto;bottom:-6px;width:min(230px,64vw);height:auto;color:#2a4837}
+.band .bp{bottom:-18px;width:92px;height:auto;color:#12261b}
+.band .bp.l{left:-12px}.band .bp.r{right:-12px}
+footer{padding:0 0 30px;text-align:center}
+footer p{margin:18px 20px 0;color:var(--muted);font-size:1rem}
+@media print{
+  body{background:#fff;color:#1b150e;font-size:14px}
+  body::before,.theme-btn,.cue,.cap,.ask,.links,.ff,.night,.warm{display:none!important}
+  .hero{height:auto;background:#fff;color:#1b150e;padding:12px 0 6px}
+  .pin{position:static;height:auto}
+  .pin svg,.sky,.stars{display:none}
+  .copy{position:static;opacity:1!important;transform:none!important;padding:0}
+  .copy h1,.copy .blessing{color:#7a2b26}
+  .fade{opacity:1;animation:none}
+  section{padding:18px 0 6px;break-inside:avoid}
+  .band{background:#f7f4ea;color:#1b150e;padding:24px 16px;margin-top:18px;border-radius:0;border-top:1px solid #cbbf94}
+  .band h2{color:#7a2b26}
+  .band .bch,.band .bp{display:none}
+}
+</style>
+</head>
+<body>
+<button class="theme-btn" id="themeBtn" type="button" aria-label="Switch between Daylight and Candlelight theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path id="themeIcon" d="M8 2c1.4 2 2 3.2 2 4.5a2 2 0 1 1-4 0C6 5.2 6.6 4 8 2ZM5 13h6M6 10.5h4"/></svg><span id="themeLbl">Candlelight</span></button>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="church" viewBox="0 0 200 170">
+      <g fill="currentColor">
+        <path d="M62 170V78Q100 14 138 78V170Z"/>
+        <path d="M20 170V100L41 82 62 100V170Z"/><path d="M138 170V100L159 82 180 100V170Z"/>
+        <rect x="98" y="16" width="4" height="34"/><rect x="90" y="24" width="20" height="4"/>
+        <rect x="44" y="165" width="112" height="5"/>
+      </g>
+      <g fill="#ffd98a">
+        <path class="w" style="--d:.9s" d="M90 166V134Q100 120 110 134V166Z"/>
+        <circle class="w" style="--d:1.3s" cx="100" cy="94" r="9"/>
+        <path class="w" style="--d:1.6s" d="M33 150V132Q41 123 49 132V150Z"/>
+        <path class="w" style="--d:1.8s" d="M151 150V132Q159 123 167 132V150Z"/>
+      </g>
+    </symbol>
+    <symbol id="palm" viewBox="0 0 120 300">
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <path d="M64 300C62 230 68 160 52 92" stroke-width="7"/>
+        <g stroke-width="4"><path d="M52 92Q86 56 118 88"/><path d="M52 92Q72 42 102 40"/><path d="M52 92Q40 42 12 42"/><path d="M52 92Q16 56-12 88"/><path d="M52 92Q74 100 104 128"/><path d="M52 92Q30 100 0 128"/></g>
+      </g>
+      <circle cx="50" cy="98" r="5" fill="currentColor"/><circle cx="58" cy="102" r="5" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="hero" id="hero"><div class="pin">
+  <div class="ly sky"></div><div class="ly stars"></div>
+  <svg class="ly sc" style="--ty:-10px;--sc:.05" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 600Q60 570 120 596T260 590T400 580V640H0Z" fill="#0f2118"/>
+    <g style="color:#0a160f"><use href="#palm" x="-22" y="292" width="130" height="325"/><use href="#palm" x="292" y="284" width="130" height="325"/></g>
+    <rect x="304" y="566" width="110" height="50" fill="#13261a"/><path d="M296 568L358 524L420 568Z" fill="#0d1b13"/>
+    <g fill="#ffd98a"><rect x="318" y="582" width="14" height="16"/><rect x="342" y="582" width="14" height="16"/></g>
+  </svg>
+  <svg class="ly sc" style="--ty:-30px;--sc:.5" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M44 616H356V640H44Z" fill="#3a2a1a"/><rect x="44" y="612" width="312" height="6" fill="#6b4a2a"/><rect x="100" y="614" width="200" height="4" fill="#7a2530"/>
+    <path d="M112 616V506A88 88 0 0 1 288 506V616Z" fill="#efe2c0"/>
+    <path d="M140 616V442M170 616V423M200 616V418M230 616V423M260 616V442" stroke="#d9c79a" stroke-width="1.2"/>
+    <path d="M200 438V470M191 449H209" stroke="#a9772a" stroke-width="3"/>
+    <text x="200" y="540" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="20" fill="#8a5d14">Amal &amp; Filgy</text>
+    <g id="arc"></g><g id="fg"></g>
+    <rect x="150" y="568" width="100" height="32" rx="8" fill="#7a2530"/><rect x="146" y="596" width="108" height="16" rx="5" fill="#8f2d3a"/>
+    <rect x="140" y="584" width="9" height="28" rx="3" fill="#6a1f2b"/><rect x="251" y="584" width="9" height="28" rx="3" fill="#6a1f2b"/>
+    <g fill="#e3b35e"><circle cx="175" cy="584" r="2"/><circle cx="200" cy="584" r="2"/><circle cx="225" cy="584" r="2"/></g>
+    <g><rect x="98" y="600" width="44" height="4" fill="#c9a85a"/><rect x="118" y="604" width="4" height="10" fill="#c9a85a"/><ellipse cx="120" cy="598" rx="15" ry="3" fill="#e6c168"/><g fill="#5f3413"><circle cx="112" cy="594" r="4.5"/><circle cx="120" cy="591" r="4.5"/><circle cx="128" cy="594" r="4.5"/></g></g>
+    <g><rect x="258" y="600" width="44" height="4" fill="#c9a85a"/><rect x="278" y="604" width="4" height="10" fill="#c9a85a"/><rect x="270" y="586" width="20" height="14" fill="#f6e8c8"/><rect x="274" y="576" width="12" height="10" fill="#f1c9d0"/><path class="flame" d="M280 566Q276 571 280 574Q284 571 280 566Z" fill="#f2a93b"/></g>
+    <g><rect x="64" y="594" width="12" height="20" rx="2" fill="#c9a85a"/><circle cx="70" cy="584" r="7" fill="#fff3e6"/><circle cx="62" cy="588" r="6" fill="#e8a3b6"/><circle cx="78" cy="588" r="6" fill="#e8a3b6"/><circle cx="70" cy="577" r="6" fill="#f4c9d3"/></g>
+    <g><rect x="324" y="594" width="12" height="20" rx="2" fill="#c9a85a"/><circle cx="330" cy="584" r="7" fill="#fff3e6"/><circle cx="322" cy="588" r="6" fill="#e8a3b6"/><circle cx="338" cy="588" r="6" fill="#e8a3b6"/><circle cx="330" cy="577" r="6" fill="#f4c9d3"/></g>
+    <g id="thook"></g>
+    <g id="sw"></g>
+  </svg>
+  <svg class="ly sc" style="--ty:90px;--sc:.9" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect y="640" width="400" height="160" fill="#0f2118"/><rect y="640" width="400" height="36" fill="#16301f"/>
+    <path d="M168 640H232L286 800H114Z" fill="#6e2530"/><path d="M168 640L114 800M232 640L286 800" stroke="#e3b35e" stroke-width="1.5"/>
+    <g id="chs"></g>
+  </svg>
+  <div class="ly night"></div><div class="ly warm"></div><div class="ly ff" aria-hidden="true"></div>
+  <div class="copy">
+    <p class="blessing fade" lang="ml" style="--d:1.2s">ദൈവാനുഗ്രഹത്താൽ</p>
+    <h1 class="fade" lang="ml" style="--d:1.4s">മധുരം വെപ്പ്</h1>
+    <p class="en fade" style="--d:1.6s">Madhuram Veppu</p>
+    <p class="names fade" style="--d:1.8s">Amal &amp; Filgy</p>
+    <p class="when fade" style="--d:2s">Tuesday, 26 January 2027<br>from half past six in the evening</p>
+    <p class="dl fade" id="dl" style="--d:2.2s"></p>
+  </div>
+  <div class="cap"><p class="ct">Under the lights, at home</p><p>An open stage in our courtyard, flowers on the arch, and a seat for everyone who loves Amal.</p></div>
+  <p class="cue">Scroll to light the stage <a href="#details">Skip to details ↓</a></p>
+</div></header>
+<div class="kas" role="presentation"></div>
+
+<main class="wrap" id="details">
+
+<section class="intro">
+  <p class="lead">String lights across the veranda, cousins laughing by the gate, and the whole house smelling of cardamom and warm ghee.</p>
+  <p class="muted">Madhuram Veppu is our quiet, joyful evening before the wedding—when everyone who raised Amal gathers in the courtyard to pray, sing, and place his first taste of sweetness for the life ahead.</p>
+  <aside class="pin-note">
+    <p class="pn-lbl">Dress &amp; Mood</p>
+    <p>Think ivory &amp; gold: a crisp <em>set-saree</em>, <em>kasavu mundu</em>, <em>chatta and mundu</em>, or anything warm, unhurried, and festive.</p>
+  </aside>
+</section>
+
+<section>
+  <h2>The evening<small lang="ml">പരിപാടികൾ</small></h2>
+  <div class="pr"><time>6:30</time><div><h3>Come in, sit down</h3><p>Hot tea, crisp <em>pazhampori</em>, and catching up on the veranda as the courtyard fills.</p></div></div>
+  <div class="pr-liturgy">
+    <div class="pr"><time>7:00</time><div><h3>Family opening prayer</h3><p>Our grandparents and elders light the brass lamps together, and we pray as one family.</p></div></div>
+    <div class="pr"><time>7:30</time><div><h3>Blessing from Achen</h3><p>A reading from scripture and Achen’s blessing over Amal and the evening.</p></div></div>
+  </div>
+  <div class="pr key" id="mvStep"><time>7:45</time><div><h3>Madhuram Veppu</h3><p>Parents, grandparents, aunts, uncles, and cousins step up one by one to place a sweet in Amal’s mouth and trace the sign of the cross. Before each turn, someone asks the room, “<span lang="ml">കൊടുക്കട്ടെ?</span>” — and the room gets its say first.</p></div></div>
+  <div class="pr-close">
+    <div class="pr"><time>8:15</time><div><h3>Wishes &amp; Polaroids</h3><p>Warm hugs, heartfelt wishes from everyone, and family portraits under the fairy lights.</p></div></div>
+    <div class="pr"><time>8:35</time><div><h3>Songs, margamkali &amp; games</h3><p>Old Malayalam melodies, a few steps of <em>margamkali</em>, cousins’ performances, and lighthearted courtyard games.</p></div></div>
+    <div class="pr"><time>9:15</time><div><h3>Supper under the stars</h3><p>Long tables in the courtyard, banana leaves laid out, and a warm Kerala feast shared together.</p></div></div>
+  </div>
+  <p class="note">Times are a gentle guide—the evening flows at family pace.</p>
+</section>
+
+<section id="sweetening" data-px="c">
+  <h2>The sweetening<small lang="ml">കൊടുക്കട്ടെ?</small></h2>
+  <p class="muted">“A spoonful of sweetness, a room full of voices, and a prayer traced across his forehead.”</p>
+  <div class="mv-stage-wrap">
+    <div class="mv-stage" id="mvStage" aria-label="Animated courtyard stage of Amal's Madhuram Veppu ritual progressing with scroll.">
+      <svg viewBox="0 0 420 260" aria-hidden="true">
+        <defs>
+          <radialGradient id="stageGlow" cx="50%" cy="48%" r="55%">
+            <stop offset="0%" stop-color="#ffd98a" stop-opacity=".3"/>
+            <stop offset="100%" stop-color="#13261b" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="420" height="260" fill="url(#stageGlow)"/>
+        <!-- Back Parallax Layer: Courtyard stage arch, kuruthola & thookkuvilakku -->
+        <g class="ly" data-k=".15">
+          <path d="M56 176V84A154 154 0 0 1 364 84V176" fill="none" stroke="#3f6b3f" stroke-width="6"/>
+          <path d="M74 176V92A136 136 0 0 1 346 92V176" fill="#efe2c0" opacity=".1"/>
+          <path d="M24 44Q210 92 396 44" fill="none" stroke="#6b5632" stroke-width="1.2"/>
+          <g fill="#ffe4a0">
+            <circle cx="88" cy="57" r="3"/><circle cx="148" cy="67" r="3.5"/><circle cx="210" cy="70" r="3.5"/><circle cx="272" cy="67" r="3.5"/><circle cx="332" cy="57" r="3"/>
+          </g>
+          <g>
+            <line x1="88" y1="80" x2="88" y2="106" stroke="#c9a85a" stroke-width="1.2"/>
+            <path d="M81 106Q88 113 95 106Z" fill="#d29d45"/>
+            <path class="flame" d="M88 97Q85 102 88 104Q91 102 88 97Z" fill="#ffd98a"/>
+          </g>
+          <g>
+            <line x1="332" y1="80" x2="332" y2="106" stroke="#c9a85a" stroke-width="1.2"/>
+            <path d="M325 106Q332 113 339 106Z" fill="#d29d45"/>
+            <path class="flame" d="M332 97Q329 102 332 104Q335 102 332 97Z" fill="#ffd98a"/>
+          </g>
+        </g>
+        <!-- Mid Parallax Layer: Raised Stage Platform, Side Table & Seated Groom + Elder -->
+        <g class="ly" data-k=".04">
+          <!-- Raised Stage Platform & Carpet -->
+          <rect x="44" y="176" width="332" height="14" rx="2" fill="#3a2a1a"/>
+          <rect x="44" y="174" width="332" height="4" fill="#6e2530"/>
+          <rect x="44" y="174" width="332" height="1.5" fill="#e3b35e"/>
+          <rect x="30" y="184" width="16" height="6" fill="#4d3822"/>
+          <rect x="374" y="184" width="16" height="6" fill="#4d3822"/>
+          <!-- Side Table with Sweet Platter & Nilavilakku -->
+          <rect x="272" y="156" width="38" height="3" fill="#c9a85a"/>
+          <rect x="289" y="159" width="4" height="15" fill="#8a5d14"/>
+          <ellipse cx="291" cy="154" rx="12" ry="2.5" fill="#e6c168"/>
+          <g fill="#5f3413"><circle cx="286" cy="151" r="3"/><circle cx="291" cy="149" r="3"/><circle cx="296" cy="151" r="3"/></g>
+          <rect x="304" y="144" width="2" height="12" fill="#d29d45"/>
+          <path class="flame" d="M305 138Q303 142 305 144Q307 142 305 138Z" fill="#ffd98a"/>
+          <!-- Stage Centerpiece Chair -->
+          <rect x="200" y="122" width="44" height="52" rx="6" fill="#7a2530" stroke="#c9a85a" stroke-width="1.2"/>
+          <rect x="196" y="148" width="52" height="9" rx="3" fill="#8f2d3a"/>
+          <!-- Amal Seated on Stage (young groom in kurta & kasavu mundu) -->
+          <g transform="translate(222,90)"><g class="mv-amal">
+            <path d="M-13 84L-11 52L12 52L14 84Z" fill="#f1e6c8"/>
+            <rect x="-13" y="77" width="27" height="3" fill="#d29d45"/>
+            <path d="M-13 54L-10 24L-4 21H4L10 24L13 54Z" fill="#faf3df"/>
+            <path d="M-3.5 21V26M3.5 21V26" stroke="#d29d45" stroke-width="1.2"/>
+            <rect x="-3" y="19" width="6" height="5" rx="1" fill="#c98d63"/>
+            <circle cx="0" cy="12" r="9.5" fill="#c98d63"/>
+            <!-- Full modern swept dark hair -->
+            <path d="M-10 10C-11 1 -3 -3 5 -1C10 0 11 6 9.5 11C8 6 3 4 -4 6C-7 7 -9 8.5 -10 10Z" fill="#181210"/>
+            <!-- Subtle youthful beard & smile -->
+            <path d="M-6 15Q0 22 6 15" fill="none" stroke="#2c1d15" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M-3 15.5Q0 18 3 15.5" fill="none" stroke="#5f3413" stroke-width="1.1" stroke-linecap="round"/>
+            <!-- Sign of the cross blessing shimmer -->
+            <g transform="translate(0,8)"><g class="mv-bless" opacity="0">
+              <path d="M0 -7V7M-5 -1H5" stroke="#ffe4a0" stroke-width="2" stroke-linecap="round"/>
+            </g></g>
+          </g></g>
+          <!-- Elder / Uncle on Stage asking the room & feeding Amal -->
+          <g transform="translate(142,84)">
+            <path d="M-15 90L-12 54L12 54L15 90Z" fill="#efe2c0"/>
+            <rect x="-14" y="83" width="28" height="3" fill="#d29d45"/>
+            <path d="M-13 56L-11 26Q0 20 11 26L13 56Z" fill="#e8dcb8"/>
+            <circle cx="0" cy="13" r="10.5" fill="#c28359"/>
+            <path d="M-10.5 11Q0 0 10.5 11Z" fill="#d9d4c7"/>
+            <!-- Animated arm with sweet bowl -->
+            <g class="mv-arm">
+              <path d="M8 34Q26 34 44 29" fill="none" stroke="#c28359" stroke-width="5" stroke-linecap="round"/>
+              <path d="M38 31Q46 37 54 31Z" fill="#d29d45"/>
+              <circle cx="46" cy="28" r="3" fill="#f2a93b"/>
+            </g>
+          </g>
+          <!-- Speech Bubble 1: Elder asking the room -->
+          <g transform="translate(64,30)"><g class="mv-b1">
+            <rect x="0" y="0" width="114" height="34" rx="16" fill="#ece8d0" stroke="#d29d45" stroke-width="1.5"/>
+            <text id="stageAskTxt" x="57" y="21" text-anchor="middle" font-family="Noto Serif Malayalam,serif" font-size="12" font-weight="600" fill="#7a2b26">കൊടുക്കട്ടെ?</text>
+          </g></g>
+        </g>
+        <!-- Foreground Parallax Layer: Gathered Family Below the Stage -->
+        <g class="ly" data-k="-.05"><g class="mv-crowd">
+          <!-- Family silhouettes in front of stage -->
+          <g transform="translate(66,192)">
+            <circle cx="0" cy="12" r="10" fill="#2b1f18"/>
+            <path d="M-16 68L-11 24Q0 18 11 24L16 68Z" fill="#7a2530"/>
+            <path d="M-10 25L12 58" stroke="#e3b35e" stroke-width="2.5"/>
+          </g>
+          <g transform="translate(122,196)">
+            <circle cx="0" cy="11" r="9.5" fill="#d9d4c7"/>
+            <path d="M-14 64L-10 23Q0 18 10 23L14 64Z" fill="#efe2c0"/>
+          </g>
+          <g transform="translate(298,195)">
+            <circle cx="0" cy="11" r="9.5" fill="#231915"/>
+            <path d="M-14 65L-10 23Q0 18 10 23L14 65Z" fill="#1d3828" stroke="#d29d45" stroke-width="1"/>
+          </g>
+          <g transform="translate(354,192)">
+            <circle cx="0" cy="12" r="10" fill="#231915"/>
+            <path d="M-16 68L-11 24Q0 18 11 24L16 68Z" fill="#e8dcb8"/>
+            <path d="M-12 24L12 60" stroke="#d29d45" stroke-width="2.5"/>
+          </g>
+          <!-- Speech Bubble 2: Family below stage replying -->
+          <g transform="translate(254,184)"><g class="mv-b2">
+            <rect x="0" y="0" width="112" height="32" rx="15" fill="#7a2b26" stroke="#e3b35e" stroke-width="1.5"/>
+            <text id="stageReplyTxt" x="56" y="20" text-anchor="middle" font-family="Noto Serif Malayalam,serif" font-size="12" font-weight="600" fill="#f1e6c8">കൊടുക്കാം!</text>
+          </g></g>
+        </g></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="verse">
+  <blockquote>“Pleasant words are as an honeycomb, sweet to the soul, and health to the bones.”<cite>Proverbs 16:24</cite></blockquote>
+</section>
+
+<section class="where">
+  <h2>Where<small lang="ml">സ്ഥലം</small></h2>
+  <address>Panjikkaran House<br>Eravathoor, Thrissur 680734</address>
+  <p class="links"><a class="link" href="https://www.google.com/maps/search/?api=1&query=Eravathoor+Thrissur+680734" target="_blank" rel="noopener">Open in Maps</a><button class="link-btn" id="icsBtn" type="button">Save the date to calendar</button></p>
+  <p class="muted">Please let the family know you’re coming so we can set a place for you at the table.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="kas" role="presentation" style="margin-top:34px"></div>
+  <p class="amen" lang="ml">ആമേൻ</p>
+  <p>With love and blessings from the Panjikkaran and Urumbil families.<br>Benny P K &amp; Jisha Benny · Sali Philip &amp; Biji Sali</p>
+</footer>
+
+
+<script>
+(function(){try{
+  var d=Math.ceil((Date.UTC(2027,0,26)-Date.now())/864e5),e=document.getElementById('dl');
+  if(d>1)e.textContent=d+' days to go';else if(d===1)e.textContent='Tomorrow evening';else if(d===0)e.textContent='Today';else e.hidden=true;
+}catch(x){}})();
+(function(){
+  var NS='http://www.w3.org/2000/svg',$=function(i){return document.getElementById(i)};
+  function E(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+  function r(a,b){return a+Math.random()*(b-a)}
+  var cl=['#f4c9d3','#fff3e6','#e8a3b6','#f6e3a4','#fbe1e4'],arc=$('arc');
+  var pa=E('path',{d:'M112 616V506A88 88 0 0 1 288 506V616',fill:'none',stroke:'#3f6b3f','stroke-width':11,'stroke-linecap':'round'},arc),L=pa.getTotalLength();
+  for(var i=0;i<46;i++){var q=pa.getPointAtLength(L*(i+.5)/46),g=E('g',{class:'fw',style:'--j:'+i},arc);
+    if(i%3===0)E('path',{d:'M'+q.x+' '+q.y+'l-4 14l4-3l4 3z',fill:'#9db94a',opacity:.88},g);
+    E('ellipse',{cx:q.x+r(-5,5),cy:q.y+r(-4,4),rx:8,ry:3,fill:'#4f8248',transform:'rotate('+r(0,180)+' '+q.x+' '+q.y+')'},g);
+    E('circle',{cx:q.x,cy:q.y,r:r(5,8.5),fill:cl[i%5]},g);E('circle',{cx:q.x,cy:q.y,r:2,fill:'#e0a93a'},g)}
+  [128,272].forEach(function(lx){var th=E('g',{class:'bu',style:'--i:6'},$('thook'));
+    E('line',{x1:lx,y1:492,x2:lx,y2:524,stroke:'#8a5d14','stroke-width':1.4},th);
+    E('path',{d:'M'+(lx-8)+' 524Q'+lx+' 533 '+(lx+8)+' 524Z',fill:'#d29d45'},th);
+    E('path',{class:'flame',d:'M'+lx+' 514Q'+(lx-3)+' 519 '+lx+' 522Q'+(lx+3)+' 519 '+lx+' 514Z',fill:'#ffd98a'},th);
+    E('circle',{cx:lx,cy:519,r:10,fill:'#ffd98a',opacity:.2},th)});
+  for(i=0;i<21;i++)E('circle',{cx:52+i*15.2,cy:640,r:5,fill:cl[i%5]},$('fg'));
+  function swag(d,off){var w=E('path',{d:d,fill:'none',stroke:'#5b4a2a','stroke-width':1.2},$('sw')),l=w.getTotalLength();
+    for(var i=0;i<20;i++){var q=w.getPointAtLength(l*(i+.5)/20),g=E('g',{class:'bu',style:'--i:'+(i+off)},$('sw'));
+      E('line',{x1:q.x,y1:q.y,x2:q.x,y2:q.y+6,stroke:'#5b4a2a'},g);E('circle',{cx:q.x,cy:q.y+10,r:9,fill:'#ffd98a',opacity:.22},g);E('circle',{cx:q.x,cy:q.y+10,r:4,fill:'#ffe4a0'},g)}}
+  swag('M-10 430Q200 505 410 430',0);swag('M-10 470Q200 540 410 470',10);
+  function ch(x,y,s,p){E('rect',{x:x-9*s,y:y-26*s,width:18*s,height:24*s,rx:4*s,fill:'#d9d0b6'},p);E('rect',{x:x-10*s,y:y-3*s,width:20*s,height:5*s,rx:2*s,fill:'#bfb596'},p);
+    E('path',{d:'M'+(x-8*s)+' '+(y+2*s)+'v'+11*s+'M'+(x+8*s)+' '+(y+2*s)+'v'+11*s,stroke:'#8a826a','stroke-width':2*s},p)}
+  [[668,.7],[714,.9],[766,1.15]].forEach(function(o){for(var sd=-1;sd<2;sd+=2)for(var k=0;k<3;k++)ch(200+sd*(32+(o[0]-640)*.34+14*o[1]+k*32*o[1]),o[0],o[1],$('chs'))});
+  var h=$('hero'),pp=-1;
+  function hp(){var p=Math.min(1,Math.max(0,scrollY/(h.offsetHeight-innerHeight)));p=Math.round(p*400)/400;if(p!==pp){pp=p;h.style.setProperty('--p',p)}}
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){h.classList.add('rm');h.style.setProperty('--p',1)}
+  else{addEventListener('scroll',hp,{passive:true});addEventListener('resize',hp);hp()}
+})();
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var els=[].slice.call(document.querySelectorAll('[data-k]')),q=0;
+  function run(){q=0;var vh=innerHeight;els.forEach(function(e){
+    var c=e.closest('[data-px]');if(!c)return;var r=c.getBoundingClientRect();
+    if(r.bottom<-80||r.top>vh+80)return;
+    var top=c.dataset.px==='top',b=top?-r.top:vh/2-(r.top+r.height/2);
+    e.style.transform='translate3d(0,'+(b*e.dataset.k).toFixed(1)+'px,0)'+(e.dataset.r?' rotate('+(b*e.dataset.r).toFixed(1)+'deg)':'');
+    if(e.hasAttribute('data-fade'))e.style.opacity=Math.max(0,1-b/(r.height*.5)).toFixed(2)})}
+  function on(){if(!q){q=1;requestAnimationFrame(run)}}
+  addEventListener('scroll',on,{passive:true});addEventListener('resize',on);run();
+})();
+(function(){
+  var r=document.documentElement,b=document.getElementById('themeBtn'),l=document.getElementById('themeLbl'),ic=document.getElementById('themeIcon');
+  var sun='M8 4.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7ZM8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.1 3.1l1.1 1.1M11.8 11.8l1.1 1.1M12.9 3.1l-1.1 1.1M4.2 11.8l-1.1 1.1';
+  var lamp='M8 2c1.4 2 2 3.2 2 4.5a2 2 0 1 1-4 0C6 5.2 6.6 4 8 2ZM5 13h6M6 10.5h4';
+  function isDark(){var t=r.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches}
+  function sync(){var d=isDark();l.textContent=d?'Daylight':'Candlelight';ic.setAttribute('d',d?sun:lamp);b.setAttribute('aria-pressed',d)}
+  try{var saved=localStorage.getItem('mv-theme');if(saved==='dark'||saved==='light')r.dataset.theme=saved}catch(x){}
+  sync();
+  b.addEventListener('click',function(){var next=isDark()?'light':'dark';r.dataset.theme=next;try{localStorage.setItem('mv-theme',next)}catch(x){}sync()});
+
+  document.getElementById('icsBtn').addEventListener('click',function(){
+    var ics=[
+      'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Amal & Filgy//Madhuram Veppu//EN','CALSCALE:GREGORIAN',
+      'BEGIN:VEVENT','UID:madhuram-veppu-20270126@amalfilgy','DTSTAMP:20261130T000000Z',
+      'DTSTART:20270126T130000Z','DTEND:20270126T170000Z',
+      'SUMMARY:Madhuram Veppu — Amal & Filgy',
+      'LOCATION:Panjikkaran House\\, Eravathoor\\, Thrissur 680734',
+      'DESCRIPTION:Evening prayers\\, Achen\'s blessing\\, Madhuram Veppu\\, and supper under the stars at Panjikkaran House.',
+      'END:VEVENT','END:VCALENDAR'
+    ].join('\r\n');
+    var a=document.createElement('a'),u=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
+    a.href=u;a.download='Amal-Filgy-Madhuram-Veppu.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000);
+  });
+
+  var turns=[
+    ['കൊടുക്കട്ടെ?','കൈ കഴുകിയോ?'],
+    ['കൊടുക്കട്ടെ?','പാട്ട് പാടൂ!'],
+    ['കൊടുക്കട്ടെ?','കൊടുക്കാം!'],
+    ['മധുരം വെക്കാം!','സ്നേഹത്തോടെ!']
+  ],ti=-1,sec=document.getElementById('sweetening'),st=document.getElementById('mvStage'),sa=document.getElementById('stageAskTxt'),sr=document.getElementById('stageReplyTxt');
+  function syncStage(){
+    var r=sec.getBoundingClientRect(),vh=innerHeight;
+    if(r.top>vh*0.65){if(ti!==0){ti=0;sa.textContent=turns[0][0];sr.textContent=turns[0][1];st.classList.remove('lit')}return}
+    var start=vh*0.65,end=-r.height*0.25;
+    var p=Math.min(1,Math.max(0,(start-r.top)/(start-end)));
+    var idx=p<.25?0:p<.5?1:p<.75?2:3;
+    if(idx!==ti){
+      ti=idx;
+      sa.textContent=turns[idx][0];
+      sr.textContent=turns[idx][1];
+      st.classList.toggle('lit',idx===3);
+    }
+  }
+  addEventListener('scroll',syncStage,{passive:true});
+  addEventListener('resize',syncStage);
+  syncStage();
+})();
+</script>
+</body>
+</html>
