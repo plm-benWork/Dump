@@ -100,7 +100,8 @@ p{margin:0 0 14px}
 .pin-note p{margin:0;font-size:1.02rem;color:var(--ink);line-height:1.5}
 
 /* character parallax gif-loop stage */
-.mv-stage-wrap{margin:18px 0 8px}
+.mv-stage-wrap{position:relative;height:185svh;margin:18px 0 8px}
+.mv-sticky{position:sticky;top:14svh}
 .mv-stage{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:linear-gradient(180deg,#13261b 0%,#1d3828 65%,#2b3d28 100%);color:var(--hero-ink);padding:14px;box-shadow:0 16px 36px rgba(20,16,8,.22);transition:box-shadow .5s ease}
 .mv-stage.lit{box-shadow:0 16px 40px rgba(227,179,94,.28)}
 .mv-stage::before{content:"";position:absolute;inset:6px;border:1px solid rgba(227,179,94,.28);border-radius:3px;pointer-events:none;z-index:4}
@@ -119,7 +120,7 @@ p{margin:0 0 14px}
 @keyframes blessCross{0%,66%{opacity:0;transform:scale(.6)}74%,86%{opacity:1;transform:scale(1.05)}94%,100%{opacity:0;transform:scale(.8)}}
 @keyframes bub1{0%,100%{opacity:1;transform:translateY(0)}50%{transform:translateY(-2px)}}
 @keyframes bub2{0%,100%{opacity:1;transform:translateY(0)}50%{transform:translateY(-2px)}}
-@media (prefers-reduced-motion:reduce){.mv-arm,.mv-amal,.mv-crowd,.mv-bless,.mv-b1,.mv-b2{animation:none}.mv-b1,.mv-b2,.mv-bless{opacity:1}}
+@media (prefers-reduced-motion:reduce){.mv-arm,.mv-amal,.mv-crowd,.mv-bless,.mv-b1,.mv-b2{animation:none}.mv-b1,.mv-b2,.mv-bless{opacity:1}.mv-stage-wrap{height:auto}.mv-sticky{position:static}}
 
 .intro .lead::first-letter{float:left;font-size:3.9em;line-height:.78;padding:7px 9px 0 0;font-weight:600;color:var(--accent)}
 .plate{display:block;width:min(270px,74vw);height:auto;margin:6px auto 24px;filter:drop-shadow(0 14px 14px rgba(40,25,5,.3))}
@@ -282,7 +283,7 @@ footer p{margin:18px 20px 0;color:var(--muted);font-size:1rem}
 <section id="sweetening" data-px="c">
   <h2>The sweetening<small lang="ml">കൊടുക്കട്ടെ?</small></h2>
   <p class="muted">“A spoonful of sweetness, a room full of voices, and a prayer traced across his forehead.”</p>
-  <div class="mv-stage-wrap">
+  <div class="mv-stage-wrap" id="mvTrack"><div class="mv-sticky" id="mvSticky">
     <div class="mv-stage" id="mvStage" aria-label="Animated courtyard stage of Amal's Madhuram Veppu ritual progressing with scroll.">
       <svg viewBox="0 0 420 260" aria-hidden="true">
         <defs>
@@ -396,7 +397,7 @@ footer p{margin:18px 20px 0;color:var(--muted);font-size:1rem}
         </g></g>
       </svg>
     </div>
-  </div>
+  </div></div>
 </section>
 
 <section class="verse">
@@ -493,12 +494,11 @@ footer p{margin:18px 20px 0;color:var(--muted);font-size:1rem}
     ['കൊടുക്കട്ടെ?','പാട്ട് പാടൂ!'],
     ['കൊടുക്കട്ടെ?','കൊടുക്കാം!'],
     ['മധുരം വെക്കാം!','സ്നേഹത്തോടെ!']
-  ],ti=-1,sec=document.getElementById('sweetening'),st=document.getElementById('mvStage'),sa=document.getElementById('stageAskTxt'),sr=document.getElementById('stageReplyTxt');
+  ],ti=-1,tr=document.getElementById('mvTrack'),stk=document.getElementById('mvSticky'),st=document.getElementById('mvStage'),sa=document.getElementById('stageAskTxt'),sr=document.getElementById('stageReplyTxt');
   function syncStage(){
-    var r=sec.getBoundingClientRect(),vh=innerHeight;
-    if(r.top>vh*0.65){if(ti!==0){ti=0;sa.textContent=turns[0][0];sr.textContent=turns[0][1];st.classList.remove('lit')}return}
-    var start=vh*0.65,end=-r.height*0.25;
-    var p=Math.min(1,Math.max(0,(start-r.top)/(start-end)));
+    var r=tr.getBoundingClientRect(),vh=innerHeight;
+    var span=Math.max(1,r.height-stk.offsetHeight);
+    var p=Math.min(1,Math.max(0,(vh*0.14-r.top)/span));
     var idx=p<.25?0:p<.5?1:p<.75?2:3;
     if(idx!==ti){
       ti=idx;
