@@ -86,7 +86,6 @@
       line-height: 1.5
     }
 
-    /* divider: woven kasavu zari border with a small cross */
     .kas {
       position: relative;
       height: 28px;
@@ -108,7 +107,6 @@
       background: linear-gradient(var(--brass-l), var(--brass-l)) 50% 50%/2px 22px no-repeat, linear-gradient(var(--brass-l), var(--brass-l)) 50% 9px/12px 2px no-repeat, var(--paper)
     }
 
-    /* hero: open courtyard stage, driven by scroll progress (--p, 0 to 1) */
     .hero {
       position: relative;
       height: 250svh;
@@ -178,17 +176,6 @@
 
     .bu {
       opacity: clamp(.12, calc(var(--p)*20 - var(--i)*.5), 1)
-    }
-
-    .w {
-      opacity: 0;
-      animation: lit 1.4s var(--d, 1s) ease-out forwards
-    }
-
-    @keyframes lit {
-      to {
-        opacity: 1
-      }
     }
 
     .copy {
@@ -340,7 +327,6 @@
     @media (prefers-reduced-motion:reduce) {
 
       .fade,
-      .w,
       .flame {
         animation: none;
         opacity: 1;
@@ -348,7 +334,6 @@
       }
     }
 
-    /* content */
     .wrap {
       width: min(560px, 100% - 40px);
       margin: 0 auto
@@ -493,7 +478,6 @@
       }
     }
 
-    /* Pinterest-style pinned note */
     .pin-note {
       position: relative;
       margin: 28px auto 6px;
@@ -534,223 +518,6 @@
       line-height: 1.5
     }
 
-    /* character parallax gif-loop stage */
-    .mv-stage-wrap {
-      margin: 18px 0 8px
-    }
-
-    .mv-sticky {
-      position: static
-    }
-
-    .mv-stage {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      background: linear-gradient(180deg, #13261b 0%, #1d3828 65%, #2b3d28 100%);
-      color: var(--hero-ink);
-      padding: 14px;
-      box-shadow: 0 16px 36px rgba(20, 16, 8, .22);
-      transition: box-shadow .5s ease
-    }
-
-    .mv-stage.lit {
-      box-shadow: 0 16px 40px rgba(227, 179, 94, .28)
-    }
-
-    .mv-stage::before {
-      content: "";
-      position: absolute;
-      inset: 6px;
-      border: 1px solid rgba(227, 179, 94, .28);
-      border-radius: 3px;
-      pointer-events: none;
-      z-index: 4
-    }
-
-    .mv-stage svg {
-      display: block;
-      width: 100%;
-      height: auto
-    }
-
-    .mv-hud {
-      position: relative;
-      z-index: 5;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 6px 12px;
-      font-size: .86rem;
-      color: rgba(241, 230, 200, .82);
-      border-top: 1px dotted rgba(227, 179, 94, .25)
-    }
-
-    .mv-hud strong {
-      color: var(--glow);
-      font-weight: 600
-    }
-
-    .mv-arm {
-      transform-box: fill-box;
-      transform-origin: 15% 65%;
-      animation: offer 6s ease-in-out infinite
-    }
-
-    .mv-amal {
-      transform-box: fill-box;
-      transform-origin: 50% 80%;
-      animation: amalLean 6s ease-in-out infinite
-    }
-
-    .mv-crowd {
-      transform-box: fill-box;
-      transform-origin: 50% 90%;
-      animation: crowdCheer 6s ease-in-out infinite
-    }
-
-    .mv-bless {
-      transform-box: fill-box;
-      transform-origin: 50% 50%;
-      animation: blessCross 6s ease-in-out infinite
-    }
-
-    .mv-b1 {
-      animation: bub1 6s ease-in-out infinite
-    }
-
-    .mv-b2 {
-      animation: bub2 6s ease-in-out infinite
-    }
-
-    @keyframes offer {
-
-      0%,
-      42% {
-        transform: rotate(0deg) translate(0, 0)
-      }
-
-      52%,
-      68% {
-        transform: rotate(-8deg) translate(12px, -3px)
-      }
-
-      85%,
-      100% {
-        transform: rotate(0deg) translate(0, 0)
-      }
-    }
-
-    @keyframes amalLean {
-
-      0%,
-      45% {
-        transform: rotate(0deg)
-      }
-
-      54%,
-      70% {
-        transform: rotate(-3deg) translateX(-3px)
-      }
-
-      85%,
-      100% {
-        transform: rotate(0deg)
-      }
-    }
-
-    @keyframes crowdCheer {
-
-      0%,
-      18% {
-        transform: translateY(0)
-      }
-
-      26%,
-      44% {
-        transform: translateY(-4px)
-      }
-
-      54%,
-      100% {
-        transform: translateY(0)
-      }
-    }
-
-    @keyframes blessCross {
-
-      0%,
-      66% {
-        opacity: 0;
-        transform: scale(.6)
-      }
-
-      74%,
-      86% {
-        opacity: 1;
-        transform: scale(1.05)
-      }
-
-      94%,
-      100% {
-        opacity: 0;
-        transform: scale(.8)
-      }
-    }
-
-    @keyframes bub1 {
-
-      0%,
-      100% {
-        opacity: 1;
-        transform: translateY(0)
-      }
-
-      50% {
-        transform: translateY(-2px)
-      }
-    }
-
-    @keyframes bub2 {
-
-      0%,
-      100% {
-        opacity: 1;
-        transform: translateY(0)
-      }
-
-      50% {
-        transform: translateY(-2px)
-      }
-    }
-
-    @media (prefers-reduced-motion:reduce) {
-
-      .mv-arm,
-      .mv-amal,
-      .mv-crowd,
-      .mv-bless,
-      .mv-b1,
-      .mv-b2 {
-        animation: none
-      }
-
-      .mv-b1,
-      .mv-b2,
-      .mv-bless {
-        opacity: 1
-      }
-
-      .mv-stage-wrap {
-        height: auto
-      }
-
-      .mv-sticky {
-        position: static
-      }
-    }
-
     .intro .lead::first-letter {
       float: left;
       font-size: 3.9em;
@@ -760,35 +527,7 @@
       color: var(--accent)
     }
 
-    .plate {
-      display: block;
-      width: min(270px, 74vw);
-      height: auto;
-      margin: 6px auto 24px;
-      filter: drop-shadow(0 14px 14px rgba(40, 25, 5, .3))
-    }
-
-    .verse,
-    .where {
-      position: relative;
-      overflow: hidden
-    }
-
-    .ghost {
-      left: 0;
-      right: 0;
-      top: 0;
-      text-align: center;
-      font-size: min(36vw, 9.5rem);
-      font-weight: 600;
-      line-height: 1.25;
-      color: var(--brass);
-      opacity: .12;
-      pointer-events: none
-    }
-
     .verse blockquote {
-      position: relative;
       margin: 0;
       padding: 34px 4px 30px;
       text-align: center;
@@ -807,23 +546,11 @@
       font-weight: 600
     }
 
-    .house {
-      display: block;
-      width: 100%;
-      height: auto;
-      margin: 0 0 16px
-    }
-
     footer .amen {
       margin: 26px 0 0;
       font: 600 2.4rem/1.3 var(--f-ml);
       color: var(--brass);
       text-shadow: 0 1px 0 rgba(255, 255, 255, .45)
-    }
-
-    .band {
-      border-radius: 50% 50% 0 0/90px 90px 0 0;
-      padding-top: 130px
     }
 
     .ff {
@@ -843,14 +570,6 @@
       to {
         opacity: 1
       }
-    }
-
-    .glow {
-      left: 0;
-      right: 0;
-      bottom: 9%;
-      height: 46%;
-      background: radial-gradient(ellipse at 50% 100%, rgba(255, 217, 138, .5), transparent 62%)
     }
 
     @media (prefers-reduced-motion:reduce) {
@@ -875,8 +594,7 @@
 
     a.link:focus-visible,
     .link-btn:focus-visible,
-    .theme-btn:focus-visible,
-    .ask-btn:focus-visible {
+    .theme-btn:focus-visible {
       outline: 2px solid var(--brass);
       outline-offset: 4px
     }
@@ -888,7 +606,6 @@
       align-items: baseline
     }
 
-    /* theme toggle */
     .theme-btn {
       position: fixed;
       top: calc(12px + env(safe-area-inset-top, 0px));
@@ -921,115 +638,11 @@
       flex: none
     }
 
-    /* call-and-response */
-    .pr.key {
-      transition: background-color .6s ease, box-shadow .6s ease
-    }
-
-    .pr.key.lit {
-      background: radial-gradient(ellipse at 20% 50%, rgba(227, 179, 94, .16), transparent 75%)
-    }
-
-    .ask {
-      margin-top: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px 14px
-    }
-
-    .ask-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 13px;
-      border: 1px solid var(--brass);
-      border-radius: 999px;
-      background: transparent;
-      color: var(--accent);
-      font: 600 .92rem/1.2 var(--f-lat);
-      cursor: pointer;
-      transition: background-color .25s, color .25s
-    }
-
-    .ask-btn:hover {
-      background: rgba(210, 157, 69, .12)
-    }
-
-    .ask-btn [lang=ml] {
-      font-weight: 600
-    }
-
-    .ask-reply {
-      font-size: .98rem;
-      color: var(--ink);
-      font-style: italic;
-      min-height: 1.4em
-    }
-
-    .ask-reply [lang=ml] {
-      font-style: normal;
-      color: var(--accent);
-      font-weight: 600;
-      margin-right: 6px
-    }
-
     address {
       font-style: normal;
       font-size: 1.3rem;
       line-height: 1.4;
       margin: 0 0 10px
-    }
-
-    .band {
-      position: relative;
-      overflow: hidden;
-      margin-top: 46px;
-      padding: 96px 22px 220px;
-      text-align: center;
-      color: var(--hero-ink);
-      background: linear-gradient(#10231a, #1d3828)
-    }
-
-    .band .bt {
-      position: relative
-    }
-
-    .band .cr {
-      width: 22px;
-      height: auto;
-      color: var(--glow);
-      margin-bottom: 8px
-    }
-
-    .band h2 {
-      font-size: 1.8rem;
-      color: var(--glow)
-    }
-
-    .band .bch {
-      left: 0;
-      right: 0;
-      margin: 0 auto;
-      bottom: -6px;
-      width: min(230px, 64vw);
-      height: auto;
-      color: #2a4837
-    }
-
-    .band .bp {
-      bottom: -18px;
-      width: 92px;
-      height: auto;
-      color: #12261b
-    }
-
-    .band .bp.l {
-      left: -12px
-    }
-
-    .band .bp.r {
-      right: -12px
     }
 
     footer {
@@ -1054,7 +667,6 @@
       .theme-btn,
       .cue,
       .cap,
-      .ask,
       .links,
       .ff,
       .night,
@@ -1097,36 +709,11 @@
         animation: none
       }
 
-      .mv-stage-wrap {
-        height: auto
-      }
-
-      .mv-sticky {
-        position: static
-      }
-
       section {
         padding: 18px 0 6px;
         break-inside: avoid
       }
 
-      .band {
-        background: #f7f4ea;
-        color: #1b150e;
-        padding: 24px 16px;
-        margin-top: 18px;
-        border-radius: 0;
-        border-top: 1px solid #cbbf94
-      }
-
-      .band h2 {
-        color: #7a2b26
-      }
-
-      .band .bch,
-      .band .bp {
-        display: none
-      }
     }
   </style>
 </head>
@@ -1139,22 +726,6 @@
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <symbol id="church" viewBox="0 0 200 170">
-        <g fill="currentColor">
-          <path d="M62 170V78Q100 14 138 78V170Z" />
-          <path d="M20 170V100L41 82 62 100V170Z" />
-          <path d="M138 170V100L159 82 180 100V170Z" />
-          <rect x="98" y="16" width="4" height="34" />
-          <rect x="90" y="24" width="20" height="4" />
-          <rect x="44" y="165" width="112" height="5" />
-        </g>
-        <g fill="#ffd98a">
-          <path class="w" style="--d:.9s" d="M90 166V134Q100 120 110 134V166Z" />
-          <circle class="w" style="--d:1.3s" cx="100" cy="94" r="9" />
-          <path class="w" style="--d:1.6s" d="M33 150V132Q41 123 49 132V150Z" />
-          <path class="w" style="--d:1.8s" d="M151 150V132Q159 123 167 132V150Z" />
-        </g>
-      </symbol>
       <symbol id="palm" viewBox="0 0 120 300">
         <g fill="none" stroke="currentColor" stroke-linecap="round">
           <path d="M64 300C62 230 68 160 52 92" stroke-width="7" />
@@ -1282,8 +853,7 @@
         gathers in the courtyard to pray, sing, and place his first taste of sweetness for the life ahead.</p>
       <aside class="pin-note">
         <p class="pn-lbl">Dress &amp; Mood</p>
-        <p>Think ivory &amp; gold: a crisp <em>set-saree</em>, <em>kasavu mundu</em>, <em>chatta and mundu</em>, or
-          anything warm, unhurried, and festive.</p>
+        <p>Think of soft shades of ivory, off-white, or white when selecting your attire.</p>
       </aside>
     </section>
 
@@ -1294,210 +864,36 @@
       <div class="pr"><time>6:30</time>
         <div>
           <h3>Come in, sit down</h3>
-          <p>Hot tea, crisp <em>pazhampori</em>, and catching up on the veranda as the courtyard fills.</p>
         </div>
       </div>
       <div class="pr"><time>7:00</time>
         <div>
           <h3>Family opening prayer</h3>
-          <p>Our grandparents and elders light the brass lamps together, and we pray as one family.</p>
         </div>
       </div>
       <div class="pr"><time>7:30</time>
         <div>
           <h3>Blessing from Achen</h3>
-          <p>A reading from scripture and Achen’s blessing over Amal and the evening.</p>
         </div>
       </div>
-      <div class="pr key" id="mvStep"><time>7:45</time>
+      <div class="pr key"><time>7:45</time>
         <div>
           <h3>Madhuram Veppu</h3>
-          <p>Parents, grandparents, aunts, uncles, and cousins step up one by one to place a sweet in Amal’s mouth and
-            trace the sign of the cross. Before each turn, someone asks the room, “<span lang="ml">കൊടുക്കട്ടെ?</span>”
-            — and the room gets its say first.</p>
         </div>
       </div>
       <div class="pr"><time>8:15</time>
         <div>
           <h3>Wishes &amp; Polaroids</h3>
-          <p>Warm hugs, heartfelt wishes from everyone, and family portraits under the fairy lights.</p>
         </div>
-      </div>
-      <!-- <div class="pr"><time>8:35</time>
-        <div>
-          <h3>Songs, margamkali &amp; games</h3>
-          <p>Old Malayalam melodies, a few steps of <em>margamkali</em>, cousins’ performances, and lighthearted
-            courtyard games.</p>
-        </div> -->
       </div>
       <div class="pr"><time>8:30</time>
         <div>
           <h3>Supper under the stars</h3>
-          <p>Long tables in the courtyard serving a warm Kerala feast together.</p>
         </div>
       </div>
       <p class="note">Times are a gentle guide—the evening flows at family pace.</p>
     </section>
 
-    <section id="sweetening" data-px="c">
-      <h2>The sweetening<small lang="ml">കൊടുക്കട്ടെ?</small></h2>
-      <p class="muted">“A spoonful of sweetness, a room full of voices, and a prayer traced across his forehead.”</p>
-      <div class="mv-stage-wrap" id="mvTrack">
-        <div class="mv-sticky" id="mvSticky">
-          <div class="mv-stage" id="mvStage"
-            aria-label="Animated courtyard stage of Amal's Madhuram Veppu ritual progressing with scroll.">
-            <svg viewBox="0 0 420 260" aria-hidden="true">
-              <defs>
-                <radialGradient id="stageGlow" cx="50%" cy="48%" r="55%">
-                  <stop offset="0%" stop-color="#ffd98a" stop-opacity=".3" />
-                  <stop offset="100%" stop-color="#13261b" stop-opacity="0" />
-                </radialGradient>
-              </defs>
-              <rect width="420" height="260" fill="url(#stageGlow)" />
-              <!-- Back Parallax Layer: Ivory Christian pandal drape, floral garland, cross & fairy lights -->
-              <g class="ly" data-k=".15">
-                <!-- Ivory pleated backdrop curtain -->
-                <rect x="64" y="54" width="292" height="122" rx="4" fill="#efe2c0" opacity=".16" />
-                <path d="M96 54V176M134 54V176M172 54V176M248 54V176M286 54V176M324 54V176" stroke="#f1e6c8"
-                  stroke-width="1" opacity=".14" />
-                <!-- White & blush floral arch swag -->
-                <path d="M64 176V84Q64 54 96 54H324Q356 54 356 84V176" fill="none" stroke="#53754a" stroke-width="4" />
-                <g fill="#fff4e6">
-                  <circle cx="72" cy="70" r="5" /><circle cx="94" cy="56" r="5.5" /><circle cx="122" cy="54" r="5" />
-                  <circle cx="152" cy="54" r="5.5" /><circle cx="268" cy="54" r="5.5" /><circle cx="298" cy="54" r="5" />
-                  <circle cx="326" cy="56" r="5.5" /><circle cx="348" cy="70" r="5" />
-                </g>
-                <g fill="#f4c9d3">
-                  <circle cx="82" cy="60" r="4" /><circle cx="108" cy="55" r="4" /><circle cx="138" cy="54" r="4.5" />
-                  <circle cx="282" cy="54" r="4.5" /><circle cx="312" cy="55" r="4" /><circle cx="338" cy="60" r="4" />
-                </g>
-                <!-- Golden Christian Cross centerpiece -->
-                <circle cx="210" cy="66" r="16" fill="none" stroke="#e3b35e" stroke-width="1" opacity=".55" />
-                <path d="M210 53V79M201 62H219" stroke="#e3b35e" stroke-width="2.4" stroke-linecap="round" />
-                <!-- Warm fairy-light swag -->
-                <path d="M20 34Q210 74 400 34" fill="none" stroke="#6b5632" stroke-width="1.1" />
-                <g fill="#ffe4a0">
-                  <circle cx="72" cy="45" r="2.8" /><circle cx="126" cy="52" r="3" /><circle cx="180" cy="55" r="3" />
-                  <circle cx="240" cy="55" r="3" /><circle cx="294" cy="52" r="3" /><circle cx="348" cy="45" r="2.8" />
-                </g>
-              </g>
-              <!-- Mid Parallax Layer: Raised Stage Platform, Side Table & Seated Groom + Elder -->
-              <g class="ly" data-k=".04">
-                <!-- Raised Stage Platform & Carpet -->
-                <rect x="44" y="176" width="332" height="14" rx="2" fill="#3a2a1a" />
-                <rect x="44" y="174" width="332" height="4" fill="#6e2530" />
-                <rect x="44" y="174" width="332" height="1.5" fill="#e3b35e" />
-                <rect x="30" y="184" width="16" height="6" fill="#4d3822" />
-                <rect x="374" y="184" width="16" height="6" fill="#4d3822" />
-                <!-- White & blush stage corner florals -->
-                <g fill="#fff4e6"><circle cx="62" cy="172" r="4" /><circle cx="70" cy="171" r="3.5" /><circle cx="350" cy="171" r="3.5" /><circle cx="358" cy="172" r="4" /></g>
-                <g fill="#e8a3b6"><circle cx="66" cy="168" r="3" /><circle cx="354" cy="168" r="3" /></g>
-                <!-- Side Table with Sweet Platter & Two White Prayer Candles -->
-                <rect x="272" y="156" width="44" height="3" fill="#c9a85a" />
-                <rect x="292" y="159" width="4" height="15" fill="#8a5d14" />
-                <ellipse cx="286" cy="154" rx="11" ry="2.2" fill="#e6c168" />
-                <g fill="#5f3413">
-                  <circle cx="282" cy="151" r="2.6" />
-                  <circle cx="286" cy="149" r="2.6" />
-                  <circle cx="290" cy="151" r="2.6" />
-                </g>
-                <!-- Pair of tall white liturgical candles -->
-                <rect x="302" y="142" width="3.5" height="14" rx="1" fill="#faf3df" />
-                <path class="flame" d="M303.7 136Q301.8 140 303.7 142Q305.6 140 303.7 136Z" fill="#ffd98a" />
-                <rect x="309" y="145" width="3.5" height="11" rx="1" fill="#faf3df" />
-                <path class="flame" d="M310.7 139Q308.8 143 310.7 145Q312.6 143 310.7 139Z" fill="#ffd98a" />
-                <!-- Stage Centerpiece Chair -->
-                <rect x="200" y="122" width="44" height="52" rx="6" fill="#7a2530" stroke="#c9a85a"
-                  stroke-width="1.2" />
-                <rect x="196" y="148" width="52" height="9" rx="3" fill="#8f2d3a" />
-                <!-- Amal Seated on Stage (young groom in kurta & kasavu mundu) -->
-                <g transform="translate(222,90)">
-                  <g class="mv-amal">
-                    <path d="M-13 84L-11 52L12 52L14 84Z" fill="#f1e6c8" />
-                    <rect x="-13" y="77" width="27" height="3" fill="#d29d45" />
-                    <path d="M-13 54L-10 24L-4 21H4L10 24L13 54Z" fill="#faf3df" />
-                    <path d="M-3.5 21V26M3.5 21V26" stroke="#d29d45" stroke-width="1.2" />
-                    <rect x="-3" y="19" width="6" height="5" rx="1" fill="#c98d63" />
-                    <circle cx="0" cy="12" r="9.5" fill="#c98d63" />
-                    <!-- Full modern swept dark hair -->
-                    <path d="M-10 10C-11 1 -3 -3 5 -1C10 0 11 6 9.5 11C8 6 3 4 -4 6C-7 7 -9 8.5 -10 10Z"
-                      fill="#181210" />
-                    <!-- Subtle youthful beard & smile -->
-                    <path d="M-6 15Q0 22 6 15" fill="none" stroke="#2c1d15" stroke-width="1.4" stroke-linecap="round" />
-                    <path d="M-3 15.5Q0 18 3 15.5" fill="none" stroke="#5f3413" stroke-width="1.1"
-                      stroke-linecap="round" />
-                    <!-- Sign of the cross blessing shimmer on forehead -->
-                    <g transform="translate(0,8.5)">
-                      <g class="mv-bless" opacity="0">
-                        <path d="M0 -2.8V2.8M-2.2 -0.5H2.2" stroke="#ffe4a0" stroke-width="1.35"
-                          stroke-linecap="round" />
-                      </g>
-                    </g>
-                  </g>
-                </g>
-                <!-- Elder / Uncle on Stage asking the room & feeding Amal -->
-                <g transform="translate(142,84)">
-                  <path d="M-15 90L-12 54L12 54L15 90Z" fill="#efe2c0" />
-                  <rect x="-14" y="83" width="28" height="3" fill="#d29d45" />
-                  <path d="M-13 56L-11 26Q0 20 11 26L13 56Z" fill="#e8dcb8" />
-                  <circle cx="0" cy="13" r="10.5" fill="#c28359" />
-                  <path d="M-10.5 11Q0 0 10.5 11Z" fill="#d9d4c7" />
-                  <!-- Animated arm with sweet bowl -->
-                  <g class="mv-arm">
-                    <path d="M8 34Q26 34 44 29" fill="none" stroke="#c28359" stroke-width="5" stroke-linecap="round" />
-                    <path d="M38 31Q46 37 54 31Z" fill="#d29d45" />
-                    <circle cx="46" cy="28" r="3" fill="#f2a93b" />
-                  </g>
-                </g>
-                <!-- Speech Bubble 1: Elder asking the room -->
-                <g transform="translate(64,30)">
-                  <g class="mv-b1">
-                    <rect x="0" y="0" width="114" height="34" rx="16" fill="#ece8d0" stroke="#d29d45"
-                      stroke-width="1.5" />
-                    <text id="stageAskTxt" x="57" y="21" text-anchor="middle" font-family="Noto Serif Malayalam,serif"
-                      font-size="12" font-weight="600" fill="#7a2b26">കൊടുക്കട്ടെ?</text>
-                  </g>
-                </g>
-              </g>
-              <!-- Foreground Parallax Layer: Gathered Family Below the Stage -->
-              <g class="ly" data-k="-.05">
-                <g class="mv-crowd">
-                  <!-- Family silhouettes in front of stage -->
-                  <g transform="translate(66,192)">
-                    <circle cx="0" cy="12" r="10" fill="#2b1f18" />
-                    <path d="M-16 68L-11 24Q0 18 11 24L16 68Z" fill="#7a2530" />
-                    <path d="M-10 25L12 58" stroke="#e3b35e" stroke-width="2.5" />
-                  </g>
-                  <g transform="translate(122,196)">
-                    <circle cx="0" cy="11" r="9.5" fill="#d9d4c7" />
-                    <path d="M-14 64L-10 23Q0 18 10 23L14 64Z" fill="#efe2c0" />
-                  </g>
-                  <g transform="translate(298,195)">
-                    <circle cx="0" cy="11" r="9.5" fill="#231915" />
-                    <path d="M-14 65L-10 23Q0 18 10 23L14 65Z" fill="#1d3828" stroke="#d29d45" stroke-width="1" />
-                  </g>
-                  <g transform="translate(354,192)">
-                    <circle cx="0" cy="12" r="10" fill="#231915" />
-                    <path d="M-16 68L-11 24Q0 18 11 24L16 68Z" fill="#e8dcb8" />
-                    <path d="M-12 24L12 60" stroke="#d29d45" stroke-width="2.5" />
-                  </g>
-                  <!-- Speech Bubble 2: Family below stage replying -->
-                  <g transform="translate(254,184)">
-                    <g class="mv-b2">
-                      <rect x="0" y="0" width="112" height="32" rx="15" fill="#7a2b26" stroke="#e3b35e"
-                        stroke-width="1.5" />
-                      <text id="stageReplyTxt" x="56" y="20" text-anchor="middle"
-                        font-family="Noto Serif Malayalam,serif" font-size="12" font-weight="600"
-                        fill="#f1e6c8">കൊടുക്കാം!</text>
-                    </g>
-                  </g>
-                </g>
-              </g>
-            </svg>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section class="verse">
       <blockquote>“Pleasant words are as an honeycomb, sweet to the soul, and health to the bones.”<cite>Proverbs
@@ -1563,21 +959,6 @@
       else { addEventListener('scroll', hp, { passive: true }); addEventListener('resize', hp); hp() }
     })();
     (function () {
-      if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-      var els = [].slice.call(document.querySelectorAll('[data-k]')), q = 0;
-      function run() {
-        q = 0; var vh = innerHeight; els.forEach(function (e) {
-          var c = e.closest('[data-px]'); if (!c) return; var r = c.getBoundingClientRect();
-          if (r.bottom < -80 || r.top > vh + 80) return;
-          var top = c.dataset.px === 'top', b = top ? -r.top : vh / 2 - (r.top + r.height / 2);
-          e.style.transform = 'translate3d(0,' + (b * e.dataset.k).toFixed(1) + 'px,0)' + (e.dataset.r ? ' rotate(' + (b * e.dataset.r).toFixed(1) + 'deg)' : '');
-          if (e.hasAttribute('data-fade')) e.style.opacity = Math.max(0, 1 - b / (r.height * .5)).toFixed(2)
-        })
-      }
-      function on() { if (!q) { q = 1; requestAnimationFrame(run) } }
-      addEventListener('scroll', on, { passive: true }); addEventListener('resize', on); run();
-    })();
-    (function () {
       var r = document.documentElement, b = document.getElementById('themeBtn'), l = document.getElementById('themeLbl'), ic = document.getElementById('themeIcon');
       var sun = 'M8 4.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7ZM8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.1 3.1l1.1 1.1M11.8 11.8l1.1 1.1M12.9 3.1l-1.1 1.1M4.2 11.8l-1.1 1.1';
       var lamp = 'M8 2c1.4 2 2 3.2 2 4.5a2 2 0 1 1-4 0C6 5.2 6.6 4 8 2ZM5 13h6M6 10.5h4';
@@ -1601,27 +982,6 @@
         a.href = u; a.download = 'Amal-Filgy-Madhuram-Veppu.ics'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u) }, 1000);
       });
 
-      var turns = [
-        ['കൊടുക്കട്ടെ?', 'കൈ കഴുകിയോ?'],
-        ['കൊടുക്കട്ടെ?', 'പാട്ട് പാടൂ!'],
-        ['കൊടുക്കട്ടെ?', 'കൊടുക്കാം!'],
-        ['മധുരം വെക്കാം!', 'സ്നേഹത്തോടെ!']
-      ], ti = -1, tr = document.getElementById('mvTrack'), stk = document.getElementById('mvSticky'), st = document.getElementById('mvStage'), sa = document.getElementById('stageAskTxt'), sr = document.getElementById('stageReplyTxt');
-      function syncStage() {
-        var r = tr.getBoundingClientRect(), vh = innerHeight;
-        var start = vh * 0.68, end = vh * 0.06;
-        var p = Math.min(1, Math.max(0, (start - r.top) / (start - end)));
-        var idx = p < .25 ? 0 : p < .5 ? 1 : p < .75 ? 2 : 3;
-        if (idx !== ti) {
-          ti = idx;
-          sa.textContent = turns[idx][0];
-          sr.textContent = turns[idx][1];
-          st.classList.toggle('lit', idx === 3);
-        }
-      }
-      addEventListener('scroll', syncStage, { passive: true });
-      addEventListener('resize', syncStage);
-      syncStage();
     })();
   </script>
 </body>
