@@ -80,11 +80,6 @@
       font-style: normal
     }
 
-    .sig {
-      font-family: var(--f-scr);
-      font-weight: 400
-    }
-
     .eyebrow,
     .tag,
     .lbl,
@@ -1002,12 +997,6 @@
       color: var(--gold)
     }
 
-    .num {
-      font-size: 46px;
-      color: var(--rose);
-      line-height: 1.1
-    }
-
     .lbl {
       font-size: 12px;
       color: var(--gold);
@@ -1032,20 +1021,6 @@
     .btn:hover {
       background: var(--gold);
       color: #fff
-    }
-
-    .orn {
-      color: var(--gold);
-      letter-spacing: .5em;
-      margin: 10px 0
-    }
-
-    blockquote {
-      font-style: italic;
-      font-size: 25px;
-      margin: 20px 0;
-      color: var(--ink);
-      line-height: 1.5
     }
 
     .pc {
@@ -1341,7 +1316,6 @@
       color: inherit
     }
 
-    /* ---- Mobile: remove the "boxed in" feel ---- */
     @media (max-width: 600px) {
       section {
         width: calc(100% - 32px);
@@ -1464,7 +1438,6 @@
     <h2 class="vind">Join Us</h2>
     <p>Join us to witness this blessed union and share in our joy.</p>
     <div class="card" id="oc">
-      <!-- <div class="num sig">01</div> -->
       <h3 class="vind">Wedding Ceremony</h3>
       <div class="lbl">Date &amp; Time</div>Wednesday, 27 January 2027<br> On 3:00 PM
       <div class="lbl">Venue</div>St. Mary's Church, Eravathoor<br>Thrissur · 680734
@@ -1473,7 +1446,6 @@
           target="_blank" rel="noopener">DIRECTIONS</a><a class="btn" id="cal1" href="#">CALENDAR</a></p>
     </div>
     <div class="card" id="or" style="margin-top:70px">
-      <!-- <div class="num sig">02</div> -->
       <h3 class="vind">Reception</h3>
       <div class="lbl">Date &amp; Time</div>Wednesday, 27 January 2027<br>6:00 PM to 9:00 PM
       <div class="lbl">Venue</div>The Estate 64 Private Resort &amp; Event Centre<br>Hospital Kadavu, 18/269,
@@ -1513,23 +1485,7 @@
       <div class="sc" style="--c:#d9c29a"><i></i><span>Champagne</span></div>
       <div class="sc" style="--c:#9db4c8"><i></i><span>Dusty Blue</span></div>
     </div>
-    <!-- <div class="card">
-      <div class="tag">Ladies</div>
-      <p>Sarees, gowns or elegant dresses in the palette above.</p>
-    </div>
-    <div class="card">
-      <div class="tag">Gentlemen</div>
-      <p>Suits, kurta or mundu &amp; shirt in muted, classic tones.</p>
-    </div> -->
   </section>
-
-  <!-- <section class="rv" id="bl">
-    <p class="eyebrow">— A Marriage Blessing —</p>
-    <div class="orn">✦ ✦ ✦</div>
-    <blockquote>“May your journey together be blessed with love, laughter, and a lifetime of togetherness — two souls
-      entwined as one.”</blockquote>
-    <p class="eyebrow">With love &amp; blessings</p>
-  </section> -->
 
   <section id="fin">
     <div class="fs" id="fs">
@@ -1711,7 +1667,6 @@
     document.getElementById('cal1').href = ics('20270127T093000Z', '20270127T103000Z', 'Amal & Filgy Wedding Ceremony', "St. Mary's Church, Eravathoor, Thrissur 680734");
     document.getElementById('cal2').href = ics('20270127T113000Z', '20270127T153000Z', 'Amal & Filgy Wedding Reception', 'The Estate 64 Private Resort & Event Centre, Hospital Kadavu, Chalakudy, Thrissur 680307');
 
-    /* =================== STORY MODE =================== */
     (function () {
       var NS = 'http://www.w3.org/2000/svg';
       function $(i) { return document.getElementById(i) }
@@ -1721,10 +1676,10 @@
       function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e }
       function dT(e) { var y = 0; while (e) { y += e.offsetTop; e = e.offsetParent } return y }
       try { history.scrollRestoration = 'manual' } catch (e) { } scrollTo(0, 0);
-      var lerpS = 0, lastW = 0, finOn = -1, sFin = 9e9, tcEl = $('tc');
+      var lastW = 0, finOn = -1, sFin = 9e9, tcEl = $('tc');
       var w = $('walk'), hero = $('hero'), stage = hero.querySelector('.stage'), sw = $('sw'), qEl = $('q'), qi = $('qi'), li = $('li'), ha = $('ha'), fs = $('fs'), root = document.documentElement,
         pc = ['#f2c0cc', '#e8a3b6', '#fff1e4', '#f6e3a4'], pi = 0, W = innerWidth, H = innerHeight, yb = 0, hs = 1, S = 0, pS = 0, hp = 0, intro = 1, t0 = 0, G0 = 0, gl = 0, gr = 0, gs = 1, sMax = 1, evs = [], lt = 0, lx = -999, ly = -999,
-        oi = -1, dcA = 0, dcL = 1, sArr = 0;
+        oi = -1, dcA = 0, dcL = 1;
       var swt = document.getElementById('swt') ? document.getElementById('swt').children : [];
       var fr = $('fgl').cloneNode(true); fr.id = 'fgr'; fr.classList.add('r'); w.insertBefore(fr, $('car'));
       function mk(id, cfg) { var o = { e: $(id), x: 0, y: 0, s: 1, o: 0, j: 1, fv: 0, ft: 0, px: 0, pd: 0, mv: 0, w: 0, kf: [], init: 0, i0: 0, c: 0, hd: 0 }; for (var k in cfg) o[k] = cfg[k]; return o }
@@ -1778,27 +1733,8 @@
         }
       }
       archInto(ha, 1);
-      /* Light style: 'pendant' = wire with hanging bulbs, 'dots' = original thin string of dots */
-      var LIGHT_STYLE = 'dots';
-      function wireBulbs(svg, o) {
-        var sw = o.swags || 3, seg = W / sw, u = o.u || 1, g = el('g', { style: 'filter:drop-shadow(0 0 5px ' + (o.glow || '#ffd978') + ')' }, svg);
-        for (var k = 0; k < sw; k++) {
-          var x0 = k * seg, x1 = x0 + seg, sag = (o.sag || 24) * u * (k % 2 ? .8 : 1);
-          var pa = el('path', { d: 'M' + x0 + ' -2Q' + (x0 + seg / 2) + ' ' + (sag * 2 - 2) + ' ' + x1 + ' -2', fill: 'none', stroke: o.wire || '#4a3d2a', 'stroke-width': 1.3 }, g), L = pa.getTotalLength();
-          el('circle', { cx: x0, cy: 0, r: 2.5, fill: o.wire || '#4a3d2a' }, g);
-          var m = Math.max(4, Math.round(seg / (38 * u)));
-          for (var i = 1; i <= m; i++) {
-            var q = pa.getPointAtLength(L * i / (m + 1)), d = (8 + (i % 2) * 5) * u, col = i % 3 === 0 ? '#ffd27a' : '#ffe4a0';
-            el('line', { x1: q.x, y1: q.y, x2: q.x, y2: q.y + d, stroke: o.wire || '#4a3d2a', 'stroke-width': 1 }, g);
-            el('rect', { x: q.x - 2.4 * u, y: q.y + d, width: 4.8 * u, height: 5 * u, rx: 1, fill: o.socket || '#8a6a2c' }, g);
-            var b = el('g', { class: 'bulb', style: 'animation-delay:' + (-R(0, 3)) + 's' }, g);
-            el('path', { d: 'M' + (q.x - 2.6 * u) + ' ' + (q.y + d + 5 * u) + 'C' + (q.x - 7.5 * u) + ' ' + (q.y + d + 10 * u) + ' ' + (q.x - 4.5 * u) + ' ' + (q.y + d + 17 * u) + ' ' + q.x + ' ' + (q.y + d + 17 * u) + 'C' + (q.x + 4.5 * u) + ' ' + (q.y + d + 17 * u) + ' ' + (q.x + 7.5 * u) + ' ' + (q.y + d + 10 * u) + ' ' + (q.x + 2.6 * u) + ' ' + (q.y + d + 5 * u) + 'Z', fill: col }, b);
-            el('ellipse', { cx: q.x - 1.6 * u, cy: q.y + d + 10 * u, rx: 1.1 * u, ry: 2.2 * u, fill: '#fff', opacity: .7 }, b)
-          }
-        }
-      }
       function lights() {
-        li.innerHTML = ''; if (LIGHT_STYLE === 'pendant') { wireBulbs(li, { swags: W > 700 ? 5 : 3, sag: 22, u: C(W / 390, .85, 1.2) }); return } var pa = el('path', { d: 'M0 -2Q' + W * .25 + ' 40 ' + W * .5 + ' -2Q' + W * .75 + ' 40 ' + W + ' -2', fill: 'none', stroke: 'rgba(176,141,74,.6)', 'stroke-width': 1 }, li), L = pa.getTotalLength(), gg = el('g', {}, li);
+        li.innerHTML = ''; var pa = el('path', { d: 'M0 -2Q' + W * .25 + ' 40 ' + W * .5 + ' -2Q' + W * .75 + ' 40 ' + W + ' -2', fill: 'none', stroke: 'rgba(176,141,74,.6)', 'stroke-width': 1 }, li), L = pa.getTotalLength(), gg = el('g', {}, li);
         for (var i = 1; i < 15; i++) { var q = pa.getPointAtLength(L * i / 15); el('circle', { cx: q.x, cy: q.y + 4, r: 3, fill: '#ffe4a0', class: 'bulb', style: 'animation-delay:' + (-R(0, 3)) + 's' }, gg) }
       }
       var U = 1, stageY = 0, groundY = 0, platTop = 0, platFront = 0;
@@ -1845,7 +1781,7 @@
         dcA = dc.t - .6 * H; dcL = dc.h + .4 * H;
         sMax = Math.max(1, root.scrollHeight - H);
         var cgM = cg.t + cg.h / 2, cbM = cb.t + cb.h / 2, ocM = oc.t + oc.h / 2, ocB = oc.t + oc.h, orB = orr.t + orr.h, gap1 = cs.t + cs.h, gapC = (ocB + orr.t) / 2, sF0 = Math.min(fin.t, sMax - .5 * H); sFin = sF0 - .35 * H; var
-          sp = gs * .8, s1 = gs, ks = gs * .8, gsz = gs * .95, aw = Math.min(Math.max(.82 * W, 280), 360);
+          sp = gs * .8, s1 = gs, ks = gs * .8, aw = Math.min(Math.max(.82 * W, 280), 360);
         ACT.forEach(function (a) { a.kf = [] }); evs = [];
         function both(s, x, y, sc, o, j, dn, d) { K(G, s, x, y, sc, o, j, dn, d); K(B, s, x, y, sc, o, j, dn, d) }
         function T(f) { return sF0 + f * (sMax - sF0) }
@@ -1904,7 +1840,6 @@
         var now = performance.now();
         if (now - lastSmk < 75) return;
         lastSmk = now;
-        // Tailpipe is located at left rear of car (approx -46px along heading)
         var exX = cx - Math.cos(ang) * 44 * sc + Math.sin(ang) * 4 * sc;
         var exY = cy - Math.sin(ang) * 44 * sc - Math.cos(ang) * 4 * sc;
         var sm = document.createElement('i');
